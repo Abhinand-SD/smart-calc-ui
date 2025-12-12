@@ -1,0 +1,142 @@
+:root {
+    --bg-color: #1e1e24;
+    --calc-bg: #2b2d42;
+    --display-color: #edf2f4;
+    --btn-bg: #8d99ae;
+    --btn-color: #2b2d42;
+    --btn-op-bg: #ef233c;
+    --btn-op-color: #edf2f4;
+    --btn-fn-bg: #d90429;
+    --btn-fn-color: #edf2f4;
+    --shadow-light: rgba(255, 255, 255, 0.05);
+    --shadow-dark: rgba(0, 0, 0, 0.3);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.calculator-container {
+    perspective: 1000px;
+}
+
+.calculator {
+    background: var(--calc-bg);
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 
+        15px 15px 30px var(--shadow-dark),
+        -5px -5px 15px var(--shadow-light);
+    width: 350px;
+    max-width: 90vw;
+    animation: fadeIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    transform: translateY(20px);
+    opacity: 0;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.display {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    height: 100px;
+    word-wrap: break-word;
+    word-break: break-all;
+}
+
+.previous-operand {
+    color: rgba(237, 242, 244, 0.6);
+    font-size: 1rem;
+    min-height: 1.2rem;
+}
+
+.current-operand {
+    color: var(--display-color);
+    font-size: 2.5rem;
+    font-weight: 600;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.btn {
+    border: none;
+    outline: none;
+    height: 60px;
+    border-radius: 15px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--btn-bg);
+    color: var(--btn-color);
+    box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+    transition: all 0.1s ease;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 rgba(0,0,0,0.2);
+}
+
+.btn.op {
+    background: var(--btn-op-bg);
+    color: var(--btn-op-color);
+}
+
+.btn.fn {
+    background: #454b66; /* Slightly darker than normal buttons */
+    color: var(--display-color);
+}
+
+.btn.equals {
+    background: var(--btn-fn-bg);
+    color: var(--btn-fn-color);
+    grid-column: span 1; /* Explicitly span 1 to keep grid consistent */
+}
+
+/* Specific styling for the zero button if needed to span 2 columns */
+.btn.span-2 {
+    grid-column: span 2;
+}
+
+/* Hover effects */
+@media (hover: hover) {
+    .btn:hover {
+        filter: brightness(1.1);
+    }
+    .btn.op:hover {
+        filter: brightness(1.1);
+    }
+    .btn.fn:hover {
+        filter: brightness(1.1);
+    }
+}
